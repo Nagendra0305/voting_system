@@ -19,7 +19,7 @@ A secure and modern online voting system that uses facial recognition technology
 - face_recognition library (Face recognition using Dlib)
 - OpenCV (Image processing)
 - JWT (Authentication)
-- SQLite (Database)
+- PostgreSQL (Database)
 
 ### Frontend
 - React 18
@@ -109,9 +109,14 @@ Note: Installing `dlib` might require cmake and other build tools.
 - On macOS: `brew install cmake`
 - On Windows: Install Visual Studio Build Tools
 
-4. Create the database and start the server:
+4. Create the PostgreSQL database and start the server:
 ```bash
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Set `DATABASE_URL` before starting the backend, for example:
+```bash
+postgresql+psycopg2://postgres:postgres@localhost:5432/voting_system
 ```
 
 The API will be available at `http://localhost:8000`

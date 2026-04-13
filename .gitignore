@@ -5,8 +5,6 @@ __pycache__/
 *.so
 .Python
 venv/
-.venv/
-evnv/
 env/
 ENV/
 *.egg-info/
@@ -50,12 +48,21 @@ build/
 # Testing
 coverage/
 .coverage
+
+# PostgreSQL & Tools
+postgresql15/
+postgresql/
+evnv/
+env/
+
+# External Tools
+cf-tunnel.exe
+cloudflared.exe
+ngrok.exe
+ngrok.zip
+render.yaml
 htmlcov/
 
 # OS
 .DS_Store
 Thumbs.db
-
-# Local tools and archives
-*.exe
-*.zip

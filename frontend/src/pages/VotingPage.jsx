@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Webcam from 'react-webcam';
-import { verifyFace, getCandidates, castVote, getVoterStatus, verifyLivenessProof, ASSET_BASE_URL } from '../services/api';
+import { verifyFace, getCandidates, castVote, getVoterStatus, verifyLivenessProof } from '../services/api';
 import useBlinkLiveness from '../utils/useBlinkLiveness';
 
 function VotingPage() {
@@ -228,7 +228,7 @@ function VotingPage() {
                     className={`candidate-card ${selectedCandidate === candidate.id ? 'selected' : ''}`}
                     onClick={() => setSelectedCandidate(candidate.id)}>
                     {candidate.image_path && (
-                      <img src={`${ASSET_BASE_URL.replace(/\/+$/, '')}/${String(candidate.image_path).replace(/^\/+/, '')}`}
+                      <img src={`http://localhost:8000/${candidate.image_path}`}
                         alt={candidate.name} className="candidate-image" />
                     )}
                     <h3 style={{ marginBottom: 6, fontSize: 17, fontWeight: 700, color: '#111827' }}>{candidate.name}</h3>

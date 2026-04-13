@@ -3,7 +3,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from app.api import auth, voting, admin
 from app.core.database import engine, Base
-from app.core.config import settings
 from sqlalchemy import text
 import os
 import threading
@@ -41,12 +40,22 @@ def _warmup_easyocr():
 
 threading.Thread(target=_warmup_easyocr, daemon=True).start()
 
-app = FastAPI(title=settings.PROJECT_NAME)
+app = FastAPI(title="Online Voting System with Face Recognition")
 
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "http://localhost:3002",
+        "http://localhost:3003",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:3001",
+        "http://127.0.0.1:3002",
+        "http://127.0.0.1:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

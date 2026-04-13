@@ -13,7 +13,9 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. Start the backend:
+4. Set `DATABASE_URL` to point at your PostgreSQL instance before starting the backend.
+
+5. Start the backend:
 ```
 cd ..
 start_backend.bat
@@ -171,11 +173,8 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8001
 
 ### Database Issues
 If you encounter database errors:
-```bash
-cd backend
-rm voting_system.db  # Delete old database
-# Restart the server - it will create a new database
-```
+- Verify PostgreSQL is running and `DATABASE_URL` is correct.
+- Recreate the target database if you want a clean reset.
 
 ## System Requirements
 
